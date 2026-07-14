@@ -119,7 +119,6 @@ For the best development experience with auto-reload:
 
 ```bash
 # Using Python (built-in)
-cd edumanage-pro
 python3 -m http.server 8000
 # Then open http://localhost:8000 in your browser
 
@@ -135,7 +134,7 @@ The project includes `netlify.toml` and `_redirects` files pre-configured for Ne
 #### Using Netlify Drop (Easiest — No CLI Required)
 
 1. Go to [https://app.netlify.com/drop](https://app.netlify.com/drop)
-2. Drag and drop the entire `edumanage-pro/` folder onto the page
+2. Drag and drop the project folder onto the page
 3. Your site will be live instantly on a `*.netlify.app` subdomain
 
 #### Using Netlify CLI
