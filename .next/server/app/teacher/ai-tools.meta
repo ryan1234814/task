@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/teacher/layout,_N_T_/teacher/ai-tools/layout,_N_T_/teacher/ai-tools/page,_N_T_/teacher/ai-tools"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/teacher/ai-tools/__PAGE__",
+    "/teacher/ai-tools",
+    "/teacher",
+    "/_index",
+    "/_head"
+  ]
+}

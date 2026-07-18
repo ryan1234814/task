@@ -1,7 +1,8 @@
-# EduManage Pro — Netlify Configuration
+# EduManage Pro — Netlify Configuration (Next.js)
+# Deploy as a Next.js site — automatically detected by Netlify
 [build]
-  publish = "."
-  command = "echo 'Static site — no build step required'"
+  command = "npm run build"
+  publish = ".next"
 
 # SPA redirect: all routes serve index.html for client-side navigation
 [[redirects]]

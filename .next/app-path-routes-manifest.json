@@ -1,0 +1,23 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/attendance/page": "/attendance",
+  "/courses/page": "/courses",
+  "/dashboard/page": "/dashboard",
+  "/notifications/page": "/notifications",
+  "/page": "/",
+  "/student/analysis/page": "/student/analysis",
+  "/student/give-test/page": "/student/give-test",
+  "/student/page": "/student",
+  "/student/portfolio/page": "/student/portfolio",
+  "/student/ranking/page": "/student/ranking",
+  "/student/study-guide/page": "/student/study-guide",
+  "/students/page": "/students",
+  "/teacher/ai-tools/page": "/teacher/ai-tools",
+  "/teacher/page": "/teacher",
+  "/teacher/planner/page": "/teacher/planner",
+  "/teacher/reports/page": "/teacher/reports",
+  "/teacher/study-material/page": "/teacher/study-material",
+  "/tests/page": "/tests",
+  "/timetable/page": "/timetable"
+}

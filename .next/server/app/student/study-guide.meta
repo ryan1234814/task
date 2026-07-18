@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/student/layout,_N_T_/student/study-guide/layout,_N_T_/student/study-guide/page,_N_T_/student/study-guide"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/student/study-guide/__PAGE__",
+    "/student/study-guide",
+    "/student",
+    "/_index",
+    "/_head"
+  ]
+}

@@ -1,0 +1,697 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ============================================================
+   EDUMANAGE — Premium Landing Page Styles
+   iTrax-inspired · Light Blue Futuristic · Indian Ethnic Themes
+   ============================================================ */
+
+/* ===== Landmark — Full-page hero container ===== */
+.landing-page {
+  position: relative;
+  min-height: 100vh;
+  background: #EDF6FF;
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ===== Subtle Square Grid Background ===== */
+.landing-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(46, 125, 215, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 125, 215, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ===== Indian Jaali Pattern Overlay ===== */
+.landing-jaali {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: radial-gradient(circle at 25% 25%, #2E7DD7 1px, transparent 1px),
+                    radial-gradient(circle at 75% 75%, #FF9933 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ===== Concentric Circles ===== */
+.landing-circles {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  width: 1200px;
+  height: 1200px;
+}
+
+.landing-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(46, 125, 215, 0.08);
+  animation: circle-pulse 6s ease-in-out infinite;
+}
+
+.landing-circle:nth-child(1) {
+  width: 200px;
+  height: 200px;
+  animation-delay: 0s;
+}
+
+.landing-circle:nth-child(2) {
+  width: 400px;
+  height: 400px;
+  animation-delay: 1s;
+  border-color: rgba(46, 125, 215, 0.06);
+}
+
+.landing-circle:nth-child(3) {
+  width: 600px;
+  height: 600px;
+  animation-delay: 2s;
+  border-color: rgba(255, 153, 51, 0.06);
+}
+
+.landing-circle:nth-child(4) {
+  width: 800px;
+  height: 800px;
+  animation-delay: 3s;
+  border-color: rgba(46, 125, 215, 0.04);
+}
+
+.landing-circle:nth-child(5) {
+  width: 1000px;
+  height: 1000px;
+  animation-delay: 4s;
+  border-color: rgba(19, 136, 8, 0.04);
+}
+
+.landing-circle:nth-child(6) {
+  width: 1200px;
+  height: 1200px;
+  animation-delay: 5s;
+  border-color: rgba(46, 125, 215, 0.03);
+}
+
+@keyframes circle-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 0.6;
+  }
+}
+
+/* ===== Radial Glow Behind Hero ===== */
+.landing-glow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(46, 125, 215, 0.08) 0%,
+    rgba(90, 168, 245, 0.05) 30%,
+    rgba(255, 153, 51, 0.03) 50%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* ===== Indian Mandala Decorative Element ===== */
+.landing-mandala {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px;
+  height: 900px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.02;
+}
+
+.landing-mandala::before {
+  content: '❋';
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  color: #FF9933;
+}
+
+.landing-mandala::after {
+  content: '❋';
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  color: #138808;
+}
+
+/* ===== Floating Particles ===== */
+.landing-particle {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: #2E7DD7;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.3;
+  will-change: transform;
+}
+
+.landing-particle.saffron {
+  background: #FF9933;
+  opacity: 0.2;
+}
+
+.landing-particle.green {
+  background: #138808;
+  opacity: 0.15;
+}
+
+/* ===== Hero Content ===== */
+.landing-hero {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 40px 24px;
+}
+
+/* ===== Indian Welcome Badge ===== */
+.landing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  margin-bottom: 32px;
+  background: rgba(255, 153, 51, 0.08);
+  border: 1px solid rgba(255, 153, 51, 0.2);
+  border-radius: 100px;
+  font-size: 13px;
+  color: #CC7700;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.landing-badge .saffron-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF9933;
+  display: inline-block;
+}
+
+.landing-badge .green-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #138808;
+  display: inline-block;
+}
+
+/* ===== Hero Heading ===== */
+.landing-heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(52px, 10vw, 110px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.landing-heading .text-light {
+  color: rgba(30, 60, 90, 0.35);
+  font-weight: 300;
+  text-shadow: 0 0 40px rgba(46, 125, 215, 0.15);
+}
+
+.landing-heading .text-gradient-blue {
+  background: linear-gradient(135deg, #2E7DD7 0%, #5AA8F5 50%, #1E5DA8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing-heading .text-indian-accent {
+  background: linear-gradient(135deg, #FF9933 0%, #FF6600 50%, #CC5500 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===== Hero Subtitle ===== */
+.landing-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.7;
+  color: #5A7A9A;
+  max-width: 720px;
+  margin: 0 auto 40px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* ===== CTA Button ===== */
+.landing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  background: linear-gradient(135deg, #2E7DD7 0%, #5AA8F5 100%);
+  color: white;
+  border: none;
+  border-radius: 100px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 4px 24px rgba(46, 125, 215, 0.3), 0 1px 4px rgba(46, 125, 215, 0.1);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  text-decoration: none;
+}
+
+.landing-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #5AA8F5 0%, #2E7DD7 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  border-radius: 100px;
+}
+
+.landing-cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 40px rgba(46, 125, 215, 0.4), 0 2px 8px rgba(46, 125, 215, 0.15);
+}
+
+.landing-cta:hover::before {
+  opacity: 1;
+}
+
+.landing-cta span {
+  position: relative;
+  z-index: 1;
+}
+
+.landing-cta .btn-icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.landing-cta:hover .btn-icon {
+  transform: translateY(2px);
+}
+
+/* Ripple effect */
+.landing-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%), rgba(255,255,255,0.3) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.08s ease;
+  pointer-events: none;
+  border-radius: 100px;
+}
+
+.landing-cta:active::after {
+  opacity: 1;
+  transition: opacity 0s;
+}
+
+/* ===== Indian Themed Divider ===== */
+.landing-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 48px auto 0;
+  max-width: 400px;
+  opacity: 0;
+}
+
+.landing-divider .line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(46, 125, 215, 0.15), transparent);
+}
+
+.landing-divider .divider-icon {
+  font-size: 18px;
+  color: rgba(255, 153, 51, 0.4);
+}
+
+/* ===== Hero Section — full viewport ===== */
+.landing-hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== Terminal Section ===== */
+.landing-terminal-section {
+  position: relative;
+  z-index: 2;
+  padding: 60px 24px 100px;
+  text-align: center;
+}
+
+.landing-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  margin-bottom: 20px;
+  background: rgba(255, 153, 51, 0.06);
+  border: 1px solid rgba(255, 153, 51, 0.15);
+  border-radius: 100px;
+  font-size: 12px;
+  color: #CC7700;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.landing-section-label .saffron-dot,
+.landing-section-label .green-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.landing-section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(32px, 5vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  color: #1a2a4a;
+}
+
+.landing-section-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(15px, 1.6vw, 18px);
+  line-height: 1.6;
+  color: #5A7A9A;
+  max-width: 500px;
+  margin: 0 auto 48px;
+  font-weight: 400;
+}
+
+.landing-terminal {
+  margin-bottom: 48px;
+}
+
+.landing-terminal-cta {
+  margin-top: 16px;
+}
+
+.landing-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: transparent;
+  color: #2E7DD7;
+  border: 1px solid rgba(46, 125, 215, 0.2);
+  border-radius: 100px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  text-decoration: none;
+}
+
+.landing-cta-secondary:hover {
+  background: rgba(46, 125, 215, 0.06);
+  border-color: #2E7DD7;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(46, 125, 215, 0.15);
+}
+
+.landing-cta-secondary svg {
+  transition: transform 0.3s ease;
+}
+
+.landing-cta-secondary:hover svg {
+  transform: translateX(4px);
+}
+
+/* ===== Bottom Brand Strip — now relative ===== */
+.landing-bottom-alt {
+  position: relative;
+  z-index: 2;
+  padding: 32px 32px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0;
+  border-top: 1px solid rgba(46, 125, 215, 0.06);
+  margin-top: 20px;
+}
+
+.landing-bottom-alt.visible {
+  opacity: 1;
+}
+
+.landing-bottom-brand {
+  font-size: 12px;
+  color: rgba(46, 125, 215, 0.4);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.landing-bottom-links {
+  display: flex;
+  gap: 24px;
+}
+
+.landing-bottom-links a {
+  font-size: 12px;
+  color: rgba(46, 125, 215, 0.4);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  font-weight: 500;
+}
+
+.landing-bottom-links a:hover {
+  color: #2E7DD7;
+}
+
+/* ===== Indian Ornamental Corner Decorations ===== */
+.landing-corner {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.04;
+}
+
+.landing-corner.tl {
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 120px;
+  border-top: 2px solid #FF9933;
+  border-left: 2px solid #FF9933;
+}
+
+.landing-corner.tr {
+  top: 0;
+  right: 0;
+  width: 120px;
+  height: 120px;
+  border-top: 2px solid #138808;
+  border-right: 2px solid #138808;
+}
+
+.landing-corner.bl {
+  bottom: 0;
+  left: 0;
+  width: 120px;
+  height: 120px;
+  border-bottom: 2px solid #138808;
+  border-left: 2px solid #138808;
+}
+
+.landing-corner.br {
+  bottom: 0;
+  right: 0;
+  width: 120px;
+  height: 120px;
+  border-bottom: 2px solid #FF9933;
+  border-right: 2px solid #FF9933;
+}
+
+/* ===== Indian Arch Element ===== */
+.landing-arch {
+  position: fixed;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 200px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.02;
+  border: 2px solid #FF9933;
+  border-bottom: none;
+  border-radius: 400px 400px 0 0;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .landing-heading {
+    font-size: clamp(36px, 12vw, 52px);
+  }
+
+  .landing-subtitle {
+    font-size: 15px;
+    padding: 0 8px;
+  }
+
+  .landing-cta {
+    padding: 14px 28px;
+    font-size: 14px;
+  }
+
+  .landing-circles {
+    width: 600px;
+    height: 600px;
+  }
+
+  .landing-circle:nth-child(1) { width: 100px; height: 100px; }
+  .landing-circle:nth-child(2) { width: 200px; height: 200px; }
+  .landing-circle:nth-child(3) { width: 300px; height: 300px; }
+  .landing-circle:nth-child(4) { width: 400px; height: 400px; }
+  .landing-circle:nth-child(5) { width: 500px; height: 500px; }
+  .landing-circle:nth-child(6) { width: 600px; height: 600px; }
+
+  .landing-glow {
+    width: 400px;
+    height: 400px;
+  }
+
+  .landing-bottom {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 20px;
+  }
+
+  .landing-corner {
+    width: 60px;
+    height: 60px;
+  }
+
+  .landing-divider {
+    margin-top: 36px;
+  }
+
+  .landing-badge {
+    font-size: 11px;
+    padding: 6px 14px;
+  }
+
+  .landing-mandala {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-heading {
+    font-size: 32px;
+  }
+
+  .landing-subtitle {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .landing-cta {
+    padding: 12px 24px;
+    font-size: 13px;
+  }
+
+  .landing-bottom-links {
+    gap: 16px;
+  }
+
+  .landing-bottom-links a {
+    font-size: 10px;
+  }
+}
+
+/* ===== Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .landing-circle {
+    animation: none !important;
+  }
+
+  .landing-glow {
+    animation: none !important;
+  }
+
+  .landing-particle {
+    display: none !important;
+  }
+}
+
+/* ===== Scrollbar for landing page ===== */
+.landing-page ::-webkit-scrollbar {
+  width: 4px;
+}
+
+.landing-page ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.landing-page ::-webkit-scrollbar-thumb {
+  background: rgba(46, 125, 215, 0.2);
+  border-radius: 2px;
+}

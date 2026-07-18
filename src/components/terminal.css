@@ -1,0 +1,450 @@
+/* ============================================================
+   TERMINAL — Interactive Developer Terminal Component
+   macOS-inspired · Dark Navy · Premium Glow
+   ============================================================ */
+
+/* ===== JetBrains Mono Font Import ===== */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/* ===== Terminal Wrapper ===== */
+.terminal-wrapper {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 16px;
+  position: relative;
+  animation: terminal-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ===== Outer Glow ===== */
+.terminal-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  right: -40px;
+  bottom: -40px;
+  border-radius: 40px;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(46, 125, 215, 0.06) 0%,
+    rgba(90, 168, 245, 0.03) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: terminal-glow-pulse 4s ease-in-out infinite;
+}
+
+@keyframes terminal-glow-pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1.2; }
+}
+
+/* ===== Terminal Window ===== */
+.terminal-window {
+  position: relative;
+  z-index: 1;
+  background: #0d1b2a;
+  border-radius: 20px;
+  border: 1px solid rgba(46, 125, 215, 0.12);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(46, 125, 215, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  transition:
+    box-shadow 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s ease;
+  will-change: transform;
+}
+
+.terminal-wrapper:hover .terminal-window {
+  box-shadow:
+    0 12px 48px rgba(0, 0, 0, 0.35),
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(46, 125, 215, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  border-color: rgba(46, 125, 215, 0.18);
+  transform: translateY(-2px);
+}
+
+/* ===== Subtle Floating Animation ===== */
+.terminal-wrapper {
+  animation: terminal-float 6s ease-in-out infinite, terminal-fade-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes terminal-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ===== Terminal Header ===== */
+.terminal-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(46, 125, 215, 0.08);
+  position: relative;
+  user-select: none;
+}
+
+/* ===== Traffic Light Controls ===== */
+.terminal-controls {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.terminal-control {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.terminal-control:hover {
+  transform: scale(1.2);
+}
+
+.terminal-control-close {
+  background: #ff5f57;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.terminal-control-minimize {
+  background: #febc2e;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.terminal-control-maximize {
+  background: #28c840;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Terminal Title ===== */
+.terminal-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.terminal-header-spacer {
+  flex: 1;
+}
+
+/* ===== Terminal Body ===== */
+.terminal-body {
+  padding: 20px 22px;
+  max-height: 420px;
+  min-height: 200px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Source Code Pro', monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for terminal */
+.terminal-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.terminal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+  background: rgba(46, 125, 215, 0.15);
+  border-radius: 2px;
+}
+
+.terminal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(46, 125, 215, 0.25);
+}
+
+/* Firefox scrollbar */
+.terminal-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(46, 125, 215, 0.15) transparent;
+}
+
+.terminal-content {
+  min-height: 100%;
+}
+
+/* ===== Terminal Lines ===== */
+.terminal-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 1.2em;
+}
+
+.terminal-line-text {
+  display: inline;
+}
+
+/* ===== Line Type Styles ===== */
+.terminal-line-command {
+  color: #e0e0e0;
+  font-weight: 400;
+}
+
+.terminal-line-output {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.terminal-line-success {
+  color: #4ade80;
+}
+
+.terminal-line-warning {
+  color: #fbbf24;
+}
+
+.terminal-line-error {
+  color: #f87171;
+}
+
+.terminal-line-info {
+  color: #60a5fa;
+}
+
+.terminal-line-filename {
+  color: #c084fc;
+}
+
+.terminal-line-prompt {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.terminal-line-blank {
+  user-select: none;
+}
+
+/* ===== Prompt Characters ===== */
+.terminal-prompt {
+  color: #5AA8F5;
+  font-weight: 600;
+  user-select: none;
+}
+
+.terminal-prompt-sign {
+  color: #4ade80;
+  font-weight: 500;
+  user-select: none;
+}
+
+/* ===== Interactive Input Display ===== */
+.terminal-line-interactive-prompt {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-height: 1.7em;
+  color: #e0e0e0;
+}
+
+.terminal-input-display {
+  color: #e0e0e0;
+  white-space: pre;
+}
+
+/* Hidden input for capturing keystrokes */
+.terminal-hidden-input {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Interactive mode indicator — subtle focus ring */
+.terminal-interactive .terminal-window {
+  border-color: rgba(46, 125, 215, 0.2);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(46, 125, 215, 0.1),
+    inset 0 0 0 1px rgba(90, 168, 245, 0.03);
+}
+
+/* ===== Syntax Highlighting ===== */
+.terminal-command-name {
+  color: #5AA8F5;
+  font-weight: 500;
+}
+
+.terminal-command-args {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.terminal-filename {
+  color: #c084fc;
+  font-weight: 400;
+}
+
+.terminal-url {
+  color: #60a5fa;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+.terminal-success-highlight {
+  color: #4ade80;
+  font-weight: 600;
+}
+
+.terminal-warning-highlight {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.terminal-error-highlight {
+  color: #f87171;
+  font-weight: 600;
+}
+
+/* ===== Blinking Cursor ===== */
+.terminal-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  background: #5AA8F5;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  animation: terminal-blink 1.06s step-end infinite;
+  border-radius: 1px;
+}
+
+@keyframes terminal-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ===== Accessibility: Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .terminal-wrapper {
+    animation: none !important;
+  }
+
+  .terminal-wrapper::before {
+    animation: none !important;
+  }
+
+  .terminal-cursor {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .terminal-window {
+    transition: none !important;
+  }
+
+  .terminal-wrapper:hover .terminal-window {
+    transform: none !important;
+  }
+}
+
+/* ===== Selectable Text ===== */
+.terminal-line {
+  user-select: text;
+  cursor: text;
+}
+
+.terminal-body {
+  cursor: text;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .terminal-wrapper {
+    max-width: 100%;
+    padding: 0 12px;
+  }
+
+  .terminal-body {
+    padding: 16px 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    max-height: 360px;
+    min-height: 180px;
+  }
+
+  .terminal-header {
+    padding: 12px 16px;
+  }
+
+  .terminal-control {
+    width: 10px;
+    height: 10px;
+    gap: 6px;
+  }
+
+  .terminal-title {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 600px) {
+  .terminal-body {
+    padding: 14px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    max-height: 300px;
+    min-height: 160px;
+  }
+
+  .terminal-header {
+    padding: 10px 14px;
+  }
+
+  .terminal-control {
+    width: 9px;
+    height: 9px;
+    gap: 5px;
+  }
+
+  .terminal-controls {
+    gap: 6px;
+  }
+
+  .terminal-title {
+    font-size: 10px;
+  }
+
+  .terminal-cursor {
+    width: 6px;
+  }
+
+  .terminal-wrapper::before {
+    top: -20px;
+    left: -20px;
+    right: -20px;
+    bottom: -20px;
+  }
+}
+
+

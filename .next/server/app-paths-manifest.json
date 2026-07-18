@@ -1,0 +1,23 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/attendance/page": "app/attendance/page.js",
+  "/courses/page": "app/courses/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/notifications/page": "app/notifications/page.js",
+  "/page": "app/page.js",
+  "/student/analysis/page": "app/student/analysis/page.js",
+  "/student/give-test/page": "app/student/give-test/page.js",
+  "/student/page": "app/student/page.js",
+  "/student/portfolio/page": "app/student/portfolio/page.js",
+  "/student/ranking/page": "app/student/ranking/page.js",
+  "/student/study-guide/page": "app/student/study-guide/page.js",
+  "/students/page": "app/students/page.js",
+  "/teacher/ai-tools/page": "app/teacher/ai-tools/page.js",
+  "/teacher/page": "app/teacher/page.js",
+  "/teacher/planner/page": "app/teacher/planner/page.js",
+  "/teacher/reports/page": "app/teacher/reports/page.js",
+  "/teacher/study-material/page": "app/teacher/study-material/page.js",
+  "/tests/page": "app/tests/page.js",
+  "/timetable/page": "app/timetable/page.js"
+}

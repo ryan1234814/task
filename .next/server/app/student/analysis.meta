@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/student/layout,_N_T_/student/analysis/layout,_N_T_/student/analysis/page,_N_T_/student/analysis"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/student/analysis/__PAGE__",
+    "/student/analysis",
+    "/student",
+    "/_index",
+    "/_head"
+  ]
+}
